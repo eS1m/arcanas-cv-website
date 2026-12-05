@@ -1,0 +1,105 @@
+body {
+    background-image: url('../assets/img/pbg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    overflow:hidden;
+    padding: 0;
+    margin: 0;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+    border: 2px solid red;
+}
+
+.menu {
+    display: flex;
+    width: 65%;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.315);
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.menu-options {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+.menu-option {
+    margin: 0;
+    padding: 0;
+    /* border: 1px solid purple; */
+    text-decoration: none;
+    color: inherit;
+}
+
+.p3, .p5 {
+    max-width:50%;
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+.p4 {
+    max-width:65%;
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+
+.p3:hover, .p4:hover, .p5:hover {
+    transform: scale(1.05);
+}
+
+.container h1 {
+    font-family: 'Heading Now', sans-serif;
+    font-size: 6rem;
+    -webkit-text-stroke: 2px white;
+}
+
+
+@media (max-width: 768px) {
+    body {
+        background-image: url('../assets/img/pbgmobile.jpg');
+        background-size: center;
+    }
+
+    .menu {
+        width: 75%;
+        padding: 0;
+    }
+
+    .menu-options {
+        flex-direction: column;
+        align-items: center;
+        /* border: 1px solid blue; */
+        margin: 0;
+        gap: 1rem;
+    }
+
+    .container h1 {
+        font-size: 3rem;
+    }
+
+    .p3 {
+        max-width: 50%;
+    }
+
+    .p4 {
+        max-width: 60%;
+    }
+    .p5 {
+        margin-bottom: 1rem;
+    }
+}

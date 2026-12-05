@@ -1,0 +1,263 @@
+import '../css/persona5.css'
+import { useEffect, useState } from 'react'
+import AeonCard from '../assets/img/arcanas/Aeon.png'
+import ChariotCard from '../assets/img/arcanas/Chariot.png'
+import DeathCard from '../assets/img/arcanas/Death.png'
+import DevilCard from '../assets/img/arcanas/Devil.png'
+import EmpressCard from '../assets/img/arcanas/Empress.png'
+import EmperorCard from '../assets/img/arcanas/Emperor.png'
+import FoolCard from '../assets/img/arcanas5/Fool.png'
+import FortuneCard from '../assets/img/arcanas/Fortune.png'
+import HangedManCard from '../assets/img/arcanas/Hanged Man.png'
+import HermitCard from '../assets/img/arcanas/Hermit.png'
+import HierophantCard from '../assets/img/arcanas/Hierophant.png'
+import JudgementCard from '../assets/img/arcanas/Judgement.png'
+import JusticeCard from '../assets/img/arcanas/Justice.png'
+import LoversCard from '../assets/img/arcanas/Lovers.png'
+import MagicianCard from '../assets/img/arcanas/Magician.png'
+import MoonCard from '../assets/img/arcanas/Moon.png'
+import PriestessCard from '../assets/img/arcanas/Priestess.png'
+import StarCard from '../assets/img/arcanas/Star.png'
+import StrengthCard from '../assets/img/arcanas/Strength.png'
+import SunCard from '../assets/img/arcanas/Sun.png'
+import TemperanceCard from '../assets/img/arcanas/Temperance.png'
+import TowerCard from '../assets/img/arcanas/Tower.png'
+
+const arcanas = [
+  { name: 'Aeon', number: 20, image: AeonCard },
+  { name: 'Chariot', number: 7, image: ChariotCard },
+  { name: 'Death', number: 13, image: DeathCard },
+  { name: 'Devil', number: 15, image: DevilCard },
+  { name: 'Empress', number: 3, image: EmpressCard },
+  { name: 'Emperor', number: 4, image: EmperorCard },
+  { name: 'Fool', number: 0, image: FoolCard },
+  { name: 'Fortune', number: 10, image: FortuneCard },
+  { name: 'Hanged Man', number: 12, image: HangedManCard },
+  { name: 'Hermit', number: 9, image: HermitCard },
+  { name: 'Hierophant', number: 5, image: HierophantCard },
+  { name: 'Judgement', number: 20, image: JudgementCard },
+  { name: 'Justice', number: 8, image: JusticeCard },
+  { name: 'Lovers', number: 6, image: LoversCard },
+  { name: 'Magician', number: 1, image: MagicianCard },
+  { name: 'Moon', number: 18, image: MoonCard },
+  { name: 'Priestess', number: 2, image: PriestessCard },
+  { name: 'Star', number: 17, image: StarCard },
+  { name: 'Strength', number: 11, image: StrengthCard },
+  { name: 'Sun', number: 19, image: SunCard },
+  { name: 'Temperance', number: 14, image: TemperanceCard },
+  { name: 'Tower', number: 16, image: TowerCard },
+]
+
+const arcanaNumerals = [
+  '0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X',
+  'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX',
+]
+
+function Persona5() {
+  const [selectedArcanas, setSelectedArcanas] = useState([])
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [arcanaSearch, setArcanaSearch] = useState('')
+
+  useEffect(() => {
+    if (!isModalOpen) return undefined
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setIsModalOpen(false)
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isModalOpen])
+
+  const openArcanaModal = () => {
+    setArcanaSearch('')
+    setIsModalOpen(true)
+  }
+
+  const addArcana = (arcana) => {
+    setSelectedArcanas((currentArcanas) => [...currentArcanas, { ...arcana, count: 1 }])
+    setIsModalOpen(false)
+  }
+
+  const changeArcanaCount = (arcanaName, change) => {
+    setSelectedArcanas((currentArcanas) =>
+      currentArcanas.map((arcana) =>
+        arcana.name === arcanaName
+          ? { ...arcana, count: Math.min(3, Math.max(1, arcana.count + change)) }
+          : arcana,
+      ),
+    )
+  }
+
+  const removeArcana = (arcanaName) => {
+    setSelectedArcanas((currentArcanas) =>
+      currentArcanas.filter((arcana) => arcana.name !== arcanaName),
+    )
+  }
+
+  const sortedSelectedArcanas = [...selectedArcanas].sort(
+    (firstArcana, secondArcana) => firstArcana.number - secondArcana.number,
+  )
+
+  const availableArcanas = arcanas
+    .filter(
+      (arcana) =>
+        !selectedArcanas.some((selected) => selected.name === arcana.name) &&
+        arcana.name.toLowerCase().includes(arcanaSearch.trim().toLowerCase()),
+    )
+    .sort((firstArcana, secondArcana) => firstArcana.number - secondArcana.number)
+
+  return (
+    <>
+      <div className="container">
+        <div className={selectedArcanas.length >= 8 ? 'board board-with-many-arcanas' : 'board'}>
+          {selectedArcanas.length === 0 ? (
+            <div className="no-arcana-popup">
+              <h2>No Arcana Selected</h2>
+              <button className="choose-arcana" onClick={openArcanaModal}>
+                + Add Arcana
+              </button>
+            </div>
+          ) : (
+            <div
+              className="arcana-card-grid"
+              style={{
+                '--arcana-columns': selectedArcanas.length,
+                '--arcana-control-scale': 1 + Math.max(0, 8 - selectedArcanas.length) * 0.15,
+                '--arcana-control-inset': `${8 + Math.min(selectedArcanas.length - 1, 7) * 0.35}%`,
+                '--arcana-name-size': `${1.5 + Math.max(0, 8 - selectedArcanas.length) * 0.15}rem`,
+                '--arcana-card-radius': `${Math.max(8, 26 - Math.max(0, selectedArcanas.length - 3) * 4)}px`,
+              }}
+            >
+              {sortedSelectedArcanas.map((arcana) => (
+                <div className="arcana-card-container" key={arcana.name}>
+                  <div className="arcana-card-visual">
+                    <img src={arcana.image} alt={arcana.name} className="arcana-card" />
+                    <button
+                      className="remove-arcana"
+                      aria-label={`Remove ${arcana.name} from the board`}
+                      onClick={() => removeArcana(arcana.name)}
+                    >
+                      &times;
+                    </button>
+                    <span className="arcana-count" aria-live="polite">{arcana.count}</span>
+                    <div className="arcana-count-controls">
+                      <button
+                        className="arcana-count-button"
+                        aria-label={`Decrease ${arcana.name} count`}
+                        disabled={arcana.count === 1}
+                        onClick={() => changeArcanaCount(arcana.name, -1)}
+                      >
+                        −
+                      </button>
+                      <button
+                        className="arcana-count-button"
+                        aria-label={`Increase ${arcana.name} count`}
+                        disabled={arcana.count === 3}
+                        onClick={() => changeArcanaCount(arcana.name, 1)}
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                  <p className="arcana-name">{arcana.name}</p>
+                  <div
+                    className={`arcana-mobile-card${arcana.name === 'Aeon' ? ' arcana-mobile-card-aeon' : ''}`}
+                  >
+                    <span className="arcana-mobile-number">{arcanaNumerals[arcana.number]}</span>
+                    <div className="arcana-mobile-details">
+                      <div className="arcana-mobile-title">
+                        <span>{arcana.name}</span>
+                        <button
+                          className="arcana-mobile-remove"
+                          aria-label={`Remove ${arcana.name} from the board`}
+                          onClick={() => removeArcana(arcana.name)}
+                        >
+                          &times;
+                        </button>
+                      </div>
+                      <div className="arcana-mobile-controls">
+                        <button
+                          className="arcana-mobile-control"
+                          aria-label={`Decrease ${arcana.name} count`}
+                          disabled={arcana.count === 1}
+                          onClick={() => changeArcanaCount(arcana.name, -1)}
+                        >
+                          −
+                        </button>
+                        <span className="arcana-mobile-count" aria-live="polite">
+                          {arcana.count}
+                        </span>
+                        <button
+                          className="arcana-mobile-control"
+                          aria-label={`Increase ${arcana.name} count`}
+                          disabled={arcana.count === 3}
+                          onClick={() => changeArcanaCount(arcana.name, 1)}
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+      {selectedArcanas.length > 0 && (
+        <button className="choose-arcana add-another-arcana" onClick={openArcanaModal}>
+          + Add Arcana
+        </button>
+      )}
+      {isModalOpen && (
+        <div className="arcana-modal-backdrop" onClick={() => setIsModalOpen(false)}>
+          <section
+            className="arcana-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="arcana-modal-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="arcana-modal-header">
+              <h2 id="arcana-modal-title">Choose an Arcana</h2>
+              <button
+                className="close-modal"
+                aria-label="Close arcana selection"
+                onClick={() => setIsModalOpen(false)}
+              >
+                &times;
+              </button>
+            </div>
+            <input
+              className="arcana-search"
+              type="search"
+              aria-label="Filter Arcanas by name"
+              placeholder="Search Arcanas..."
+              value={arcanaSearch}
+              onChange={(event) => setArcanaSearch(event.target.value)}
+            />
+            <div className="arcana-options">
+              {availableArcanas.length > 0 ? (
+                availableArcanas.map((arcana) => (
+                  <button
+                    className="arcana-option"
+                    key={arcana.name}
+                    onClick={() => addArcana(arcana)}
+                  >
+                    <img src={arcana.image} alt="" />
+                    <span>{arcana.name}</span>
+                  </button>
+                ))
+              ) : (
+                <p className="arcana-search-empty">No matching Arcanas found.</p>
+              )}
+            </div>
+          </section>
+        </div>
+      )}
+    </>
+  )
+}
+
+export default Persona5
