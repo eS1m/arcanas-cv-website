@@ -95,6 +95,8 @@ function Persona5() {
     )
   }
 
+  const clearArcanas = () => setSelectedArcanas([])
+
   const sortedSelectedArcanas = [...selectedArcanas].sort(
     (firstArcana, secondArcana) => firstArcana.number - secondArcana.number,
   )
@@ -206,9 +208,14 @@ function Persona5() {
         </div>
       </div>
       {selectedArcanas.length > 0 && (
-        <button className="choose-arcana add-another-arcana" onClick={openArcanaModal}>
-          + Add Arcana
-        </button>
+        <div className="arcana-board-actions">
+          <button className="choose-arcana" onClick={clearArcanas}>
+            Clear Arcanas
+          </button>
+          <button className="choose-arcana" onClick={openArcanaModal}>
+            + Add Arcana
+          </button>
+        </div>
       )}
       {isModalOpen && (
         <div className="arcana-modal-backdrop" onClick={() => setIsModalOpen(false)}>

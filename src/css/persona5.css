@@ -246,11 +246,17 @@ body {
     -webkit-text-stroke: 1px black;
 }
 
-.add-another-arcana {
+.arcana-board-actions {
     position: fixed;
     z-index: 2;
     right: 7vw;
     bottom: 7vh;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.arcana-board-actions .choose-arcana {
     margin: 0;
 }
 
@@ -379,13 +385,18 @@ body {
     }
 
     .no-arcana-popup {
-        width: 60%;
-        height: 15%;
+        width: 12rem;
+        height: 5rem;
     }
 
     .no-arcana-popup h2 {
-        font-size: 1.3rem;
+        font-size: 1rem;
 
+    }
+
+    .choose-arcana {
+        font-size: 1rem;
+        padding: 0.5rem 1rem;
     }
 
     .arcana-card-grid {
@@ -707,7 +718,7 @@ body {
         }
     }
 
-    .add-another-arcana {
+    .arcana-board-actions {
         right: 50%;
         bottom: 1rem;
         transform: translateX(50%);
