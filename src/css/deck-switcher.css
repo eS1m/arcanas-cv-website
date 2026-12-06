@@ -1,0 +1,112 @@
+.board-control-bar {
+    position: fixed;
+    z-index: 2;
+    right: 7vw;
+    bottom: 7vh;
+    left: 7vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.board-control-bar > .switch-deck-button,
+.arcana-board-actions {
+    pointer-events: auto;
+}
+
+.arcana-board-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.board-control-bar .choose-arcana {
+    margin: 0;
+}
+
+.arcana-modal-backdrop {
+    pointer-events: auto;
+}
+
+.deck-switch-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.deck-switch-option {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.deck-switch-option:not(:disabled):hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.deck-switch-option:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.deck-switch-option img {
+    width: 100%;
+    height: clamp(4rem, 12vw, 8rem);
+    object-fit: contain;
+}
+
+.deck-switch-option span {
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .board-control-bar {
+        right: 0.4rem;
+        bottom: 1rem;
+        left: 0.4rem;
+        justify-content: center;
+        gap: 0.45rem;
+        flex-direction: row-reverse;
+    }
+
+    .arcana-board-actions {
+        gap: 0.4rem;
+    }
+
+    .board-control-bar .choose-arcana {
+        padding: 0.5rem clamp(0.35rem, 1vw, 0.65rem);
+        font-size: clamp(0.65rem, 3vw, 0.9rem);
+        white-space: nowrap;
+    }
+
+    .deck-switch-options {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.4rem;
+    }
+
+    .deck-switch-option {
+        gap: 0.3rem;
+        padding: 0.4rem 0.25rem;
+    }
+
+    .deck-switch-option img {
+        height: clamp(3rem, 15vw, 5rem);
+    }
+
+    .deck-switch-option span {
+        font-size: clamp(0.55rem, 2.4vw, 0.7rem);
+    }
+}

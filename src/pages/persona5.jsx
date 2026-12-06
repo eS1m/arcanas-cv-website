@@ -1,5 +1,7 @@
 import '../css/persona5.css'
 import { useEffect, useState } from 'react'
+import DeckSwitcher from '../components/DeckSwitcher.jsx'
+import { selectedArcanasStorageKey } from '../utils/deckNavigation.js'
 import ChariotCard from '../assets/img/arcanas5/Chariot.png'
 import DeathCard from '../assets/img/arcanas/Death.png'
 import DevilCard from '../assets/img/arcanas/Devil.png'
@@ -50,8 +52,6 @@ const arcanaNumerals = [
   '0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X',
   'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX',
 ]
-
-const selectedArcanasStorageKey = 'arcanas-cv-website:selected-arcanas'
 
 function loadSavedArcanas() {
   let serializedArcanas
@@ -267,16 +267,19 @@ function Persona5() {
           )}
         </div>
       </div>
-      {selectedArcanas.length > 0 && (
-        <div className="arcana-board-actions">
-          <button className="choose-arcana" onClick={clearArcanas}>
-            Clear Arcanas
-          </button>
-          <button className="choose-arcana" onClick={openArcanaModal}>
-            + Add Arcana
-          </button>
-        </div>
-      )}
+      <div className="board-control-bar">
+        <DeckSwitcher currentDeck="p5" />
+        {selectedArcanas.length > 0 && (
+          <div className="arcana-board-actions">
+            <button className="choose-arcana" onClick={clearArcanas}>
+              Clear Arcanas
+            </button>
+            <button className="choose-arcana" onClick={openArcanaModal}>
+              + Add Arcana
+            </button>
+          </div>
+        )}
+      </div>
       {isModalOpen && (
         <div className="arcana-modal-backdrop" onClick={() => setIsModalOpen(false)}>
           <section

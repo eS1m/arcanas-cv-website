@@ -15,7 +15,7 @@ body {
     align-items: center;
     height: 100vh;
     width: 100vw;
-    border: 2px solid red;
+    /* border: 2px solid red; */
 }
 
 .menu {
@@ -45,6 +45,22 @@ body {
     color: inherit;
 }
 
+.menu-option-disabled {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.menu-option-disabled span {
+    color: white;
+    font-size: 0.8rem;
+}
+
 .p3, .p5 {
     max-width:50%;
     height: auto;
@@ -58,7 +74,7 @@ body {
 }
 
 
-.p3:hover, .p4:hover, .p5:hover {
+.menu-option:not(.menu-option-disabled):hover img {
     transform: scale(1.05);
 }
 

@@ -272,20 +272,6 @@ body {
     -webkit-text-stroke: 1px black;
 }
 
-.arcana-board-actions {
-    position: fixed;
-    z-index: 2;
-    right: 7vw;
-    bottom: 7vh;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-}
-
-.arcana-board-actions .choose-arcana {
-    margin: 0;
-}
-
 .arcana-modal-backdrop {
     position: fixed;
     inset: 0;
@@ -747,12 +733,6 @@ body {
         .arcana-mobile-card-max-count * {
             animation: none;
         }
-    }
-
-    .arcana-board-actions {
-        right: 50%;
-        bottom: 1rem;
-        transform: translateX(50%);
     }
 
     .arcana-name {
