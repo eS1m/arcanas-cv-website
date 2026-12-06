@@ -63,6 +63,7 @@ body {
     margin-bottom: .5rem;
     color: rgb(14, 177, 244);
     -webkit-text-stroke: 2px black;
+    position: relative;
     /* -webkit-text-stroke: 2px black; */
 }
 
@@ -72,6 +73,7 @@ body {
     margin: .5rem 1rem 1rem;
     padding: .5rem 1rem;
     font-size: 1.2rem;
+    position: relative;
     cursor: pointer;
 
     border-radius: 15px;
