@@ -228,7 +228,9 @@ function Persona5() {
                   <div
                     className={`arcana-mobile-card${arcana.count === 3 ? ' arcana-mobile-card-max-count' : ''}`}
                   >
-                    <span className="arcana-mobile-number">{arcanaNumerals[arcana.number]}</span>
+                    <span className={`arcana-mobile-number${arcana.name === 'Faith' ? ' arcana-mobile-number-faith' : ''}`}>
+                      {arcana.name === 'Faith' ? '☆' : arcanaNumerals[arcana.number]}
+                    </span>
                     <div className="arcana-mobile-details">
                       <div className="arcana-mobile-title">
                         <span>{arcana.name}</span>

@@ -425,6 +425,11 @@ body {
         white-space: nowrap;
     }
 
+    .arcana-mobile-number-faith {
+        font-size: clamp(2.5rem, 14vw, 4rem);
+        font-weight: 900;
+    }
+
     .arcana-mobile-details {
         display: grid;
         box-sizing: border-box;
