@@ -3,26 +3,27 @@ import { useEffect, useState } from 'react'
 import DeckSwitcher from '../components/DeckSwitcher.jsx'
 import { selectedArcanasStorageKey } from '../utils/deckNavigation.js'
 import ChariotCard from '../assets/img/arcanas5/Chariot.png'
-import DeathCard from '../assets/img/arcanas/Death.png'
-import DevilCard from '../assets/img/arcanas/Devil.png'
+import DeathCard from '../assets/img/arcanas5/Death.png'
+import DevilCard from '../assets/img/arcanas5/Devil.png'
 import EmpressCard from '../assets/img/arcanas5/Empress.png'
 import EmperorCard from '../assets/img/arcanas5/Emperor.png'
 import FoolCard from '../assets/img/arcanas5/Fool.png'
-import FortuneCard from '../assets/img/arcanas/Fortune.png'
-import HangedManCard from '../assets/img/arcanas/Hanged Man.png'
-import HermitCard from '../assets/img/arcanas/Hermit.png'
+import FortuneCard from '../assets/img/arcanas5/Fortune.png'
+import HangedManCard from '../assets/img/arcanas5/Hanged Man.png'
+import HermitCard from '../assets/img/arcanas5/Hermit.png'
 import HierophantCard from '../assets/img/arcanas5/Hierophant.png'
-import JudgementCard from '../assets/img/arcanas/Judgement.png'
+import JudgementCard from '../assets/img/arcanas5/Judgement.png'
 import JusticeCard from '../assets/img/arcanas5/Justice.png'
 import LoversCard from '../assets/img/arcanas5/Lovers.png'
 import MagicianCard from '../assets/img/arcanas5/Magician.png'
-import MoonCard from '../assets/img/arcanas/Moon.png'
+import MoonCard from '../assets/img/arcanas5/Moon.png'
 import PriestessCard from '../assets/img/arcanas5/Priestess.png'
-import StarCard from '../assets/img/arcanas/Star.png'
-import StrengthCard from '../assets/img/arcanas/Strength.png'
-import SunCard from '../assets/img/arcanas/Sun.png'
-import TemperanceCard from '../assets/img/arcanas/Temperance.png'
-import TowerCard from '../assets/img/arcanas/Tower.png'
+import StarCard from '../assets/img/arcanas5/Star.png'
+import StrengthCard from '../assets/img/arcanas5/Strength.png'
+import SunCard from '../assets/img/arcanas5/Sun.png'
+import TemperanceCard from '../assets/img/arcanas5/Temperance.png'
+import TowerCard from '../assets/img/arcanas5/Tower.png'
+import FaithCard from '../assets/img/arcanas5/Faith.png'
 
 const arcanas = [
   { name: 'Chariot', number: 7, image: ChariotCard },
@@ -46,6 +47,7 @@ const arcanas = [
   { name: 'Sun', number: 19, image: SunCard },
   { name: 'Temperance', number: 14, image: TemperanceCard },
   { name: 'Tower', number: 16, image: TowerCard },
+  { name: 'Faith', number: 0, image: FaithCard },
 ]
 
 const arcanaNumerals = [
