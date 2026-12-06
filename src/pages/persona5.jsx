@@ -1,6 +1,5 @@
 import '../css/persona5.css'
 import { useEffect, useState } from 'react'
-import AeonCard from '../assets/img/arcanas/Aeon.png'
 import ChariotCard from '../assets/img/arcanas5/Chariot.png'
 import DeathCard from '../assets/img/arcanas/Death.png'
 import DevilCard from '../assets/img/arcanas/Devil.png'
@@ -24,7 +23,6 @@ import TemperanceCard from '../assets/img/arcanas/Temperance.png'
 import TowerCard from '../assets/img/arcanas/Tower.png'
 
 const arcanas = [
-  { name: 'Aeon', number: 20, image: AeonCard },
   { name: 'Chariot', number: 7, image: ChariotCard },
   { name: 'Death', number: 13, image: DeathCard },
   { name: 'Devil', number: 15, image: DevilCard },
@@ -226,7 +224,7 @@ function Persona5() {
                   </div>
                   <p className="arcana-name">{arcana.name}</p>
                   <div
-                    className={`arcana-mobile-card${arcana.name === 'Aeon' ? ' arcana-mobile-card-aeon' : ''}${arcana.count === 3 ? ' arcana-mobile-card-max-count' : ''}`}
+                    className={`arcana-mobile-card${arcana.count === 3 ? ' arcana-mobile-card-max-count' : ''}`}
                   >
                     <span className="arcana-mobile-number">{arcanaNumerals[arcana.number]}</span>
                     <div className="arcana-mobile-details">

@@ -431,56 +431,12 @@ body {
         font-family: 'Heavitas', 'Heading Now', sans-serif;
     }
 
-    @property --angle {
-        syntax: "<angle>";
-        initial-value: 0deg;
-        inherits: false;
-}
-
-    .arcana-mobile-card-aeon {
-        position: relative;
-        isolation: isolate;
-        border-color: 3px solid transparent;
-        background-size: 100% 100%, 300% 100%;
-        background-position: 0 0, 0 0;
-        animation: sweep 3s linear infinite;
-    }
-
-    @keyframes sweep {
-        to {
-            --angle: 360deg;
-        }
-    }
-
-    .arcana-mobile-card-aeon::before {
-        position: absolute;
-        z-index: -1;
-        inset: 0;
-        border: 3px solid transparent;
-        background:
-            linear-gradient(transparent, transparent) padding-box,
-            linear-gradient(90deg, transparent 48%, #d4af37 50%, transparent 52%) border-box;
-        background-size: 100% 100%, 300% 100%;
-        background-position: 0 0, 0 0;
-        content: '';
-        filter: blur(4px);
-        pointer-events: none;
-        animation: arcana-border-glow-sweep 3s linear infinite;
-    }
-
     .arcana-mobile-number {
         display: grid;
         place-items: center;
         border-right: 3px solid #000;
         font-size: clamp(1.25rem, 7vw, 2.5rem);
         white-space: nowrap;
-    }
-
-    .arcana-mobile-card-aeon .arcana-mobile-number {
-        animation:
-            arcana-text-glow 3s linear infinite,
-            arcana-border-glow 3s linear infinite;
-        animation-delay: 0s, 0s;
     }
 
     .arcana-mobile-details {
@@ -511,16 +467,6 @@ body {
         white-space: nowrap;
     }
 
-    .arcana-mobile-card-aeon .arcana-mobile-title {
-        animation: arcana-border-glow 3s linear infinite;
-        animation-delay: 0.3s;
-    }
-
-    .arcana-mobile-card-aeon .arcana-mobile-title > span {
-        animation: arcana-text-glow 3s linear infinite;
-        animation-delay: 0.3s;
-    }
-
     .arcana-mobile-remove {
         position: absolute;
         top: 0;
@@ -537,11 +483,6 @@ body {
 
     .arcana-mobile-remove:hover {
         color: red;
-    }
-
-    .arcana-mobile-card-aeon .arcana-mobile-remove {
-        animation: arcana-text-glow 3s linear infinite;
-        animation-delay: 1.5s;
     }
 
     .arcana-mobile-controls {
@@ -570,25 +511,6 @@ body {
         background: transparent;
         color: black;
         cursor: pointer;
-    }
-
-    .arcana-mobile-card-aeon .arcana-mobile-control:first-child {
-        animation:
-            arcana-text-glow 3s linear infinite,
-            arcana-border-glow 3s linear infinite;
-        animation-delay: 0.6s, 0.6s;
-    }
-
-    .arcana-mobile-card-aeon .arcana-mobile-count {
-        animation:
-            arcana-text-glow 3s linear infinite,
-            arcana-border-glow 3s linear infinite;
-        animation-delay: 0.9s, 0.9s;
-    }
-
-    .arcana-mobile-card-aeon .arcana-mobile-control:last-child {
-        animation: arcana-text-glow 3s linear infinite;
-        animation-delay: 1.2s;
     }
 
     .arcana-mobile-control:disabled {
@@ -633,38 +555,6 @@ body {
         opacity: 1;
     }
 
-    @keyframes arcana-border-glow-sweep {
-        from {
-            background-position: 0 0, 0 0;
-        }
-
-        to {
-            background-position: 0 0, 100% 0;
-        }
-    }
-
-    @keyframes arcana-text-glow {
-        0%, 100% {
-            color: #000;
-            text-shadow: none;
-        }
-
-        10%, 24% {
-            color: #d4af37;
-            text-shadow: 0 0 4px #d4af37, 0 0 10px rgba(212, 175, 55, 0.8);
-        }
-    }
-
-    @keyframes arcana-border-glow {
-        0%, 100% {
-            border-color: #000;
-        }
-
-        10%, 24% {
-            border-color: #d4af37;
-        }
-    }
-
     @keyframes arcana-mobile-max-text-breathe {
         0%,
         100% {
@@ -705,12 +595,6 @@ body {
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .arcana-mobile-card-aeon,
-        .arcana-mobile-card-aeon::before,
-        .arcana-mobile-card-aeon * {
-            animation: none;
-        }
-
         .arcana-mobile-card-max-count,
         .arcana-mobile-card-max-count::after,
         .arcana-mobile-card-max-count * {
