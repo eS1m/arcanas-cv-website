@@ -654,11 +654,11 @@ body {
 
     @keyframes arcana-border-glow-sweep {
         from {
-            background-position: 0 0, 0 0;
+            background-position: 0 0, 100% 0;
         }
 
         to {
-            background-position: 0 0, 100% 0;
+            background-position: 0 0, 0 0;
         }
     }
 
