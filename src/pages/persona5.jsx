@@ -131,7 +131,7 @@ function Persona5() {
             >
               {sortedSelectedArcanas.map((arcana) => (
                 <div className="arcana-card-container" key={arcana.name}>
-                  <div className="arcana-card-visual">
+                  <div className={`arcana-card-visual${arcana.count === 3 ? ' arcana-at-max-count' : ''}`}>
                     <img src={arcana.image} alt={arcana.name} className="arcana-card" />
                     <button
                       className="remove-arcana"
@@ -162,7 +162,7 @@ function Persona5() {
                   </div>
                   <p className="arcana-name">{arcana.name}</p>
                   <div
-                    className={`arcana-mobile-card${arcana.name === 'Aeon' ? ' arcana-mobile-card-aeon' : ''}`}
+                    className={`arcana-mobile-card${arcana.name === 'Aeon' ? ' arcana-mobile-card-aeon' : ''}${arcana.count === 3 ? ' arcana-mobile-card-max-count' : ''}`}
                   >
                     <span className="arcana-mobile-number">{arcanaNumerals[arcana.number]}</span>
                     <div className="arcana-mobile-details">
