@@ -53,10 +53,72 @@ const arcanaNumerals = [
   'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX',
 ]
 
+const selectedArcanasStorageKey = 'arcanas-cv-website:selected-arcanas'
+
+function loadSavedArcanas() {
+  let serializedArcanas
+  try {
+    serializedArcanas = window.localStorage.getItem(selectedArcanasStorageKey)
+  } catch (error) {
+    console.error('Unable to read saved Arcanas from local storage.', error)
+    return []
+  }
+
+  if (serializedArcanas === null) return []
+
+  let savedArcanas
+  try {
+    savedArcanas = JSON.parse(serializedArcanas)
+  } catch (error) {
+    console.error('Saved Arcanas contain invalid JSON.', error)
+    return []
+  }
+
+  if (!Array.isArray(savedArcanas)) {
+    console.error('Saved Arcanas must be stored as an array.')
+    return []
+  }
+
+  const restoredArcanas = []
+  const restoredNames = new Set()
+
+  for (const savedArcana of savedArcanas) {
+    const arcana = savedArcana && typeof savedArcana.name === 'string'
+      ? arcanas.find((availableArcana) => availableArcana.name === savedArcana.name)
+      : undefined
+
+    if (
+      !arcana ||
+      !Number.isInteger(savedArcana.count) ||
+      savedArcana.count < 1 ||
+      savedArcana.count > 3 ||
+      restoredNames.has(savedArcana.name)
+    ) {
+      console.warn('Skipping an invalid saved Arcana entry.', savedArcana)
+      continue
+    }
+
+    restoredArcanas.push({ ...arcana, count: savedArcana.count })
+    restoredNames.add(arcana.name)
+  }
+
+  return restoredArcanas
+}
+
 function Persona5() {
-  const [selectedArcanas, setSelectedArcanas] = useState([])
+  const [selectedArcanas, setSelectedArcanas] = useState(loadSavedArcanas)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [arcanaSearch, setArcanaSearch] = useState('')
+
+  useEffect(() => {
+    const savedArcanas = selectedArcanas.map(({ name, count }) => ({ name, count }))
+
+    try {
+      window.localStorage.setItem(selectedArcanasStorageKey, JSON.stringify(savedArcanas))
+    } catch (error) {
+      console.error('Unable to save Arcanas to local storage.', error)
+    }
+  }, [selectedArcanas])
 
   useEffect(() => {
     if (!isModalOpen) return undefined
