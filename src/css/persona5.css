@@ -28,11 +28,11 @@ body {
     align-content: center;
     align-items: center;
 
-    background: rgba(255, 255, 255, 0.055);
+    background: rgba(255, 255, 255, 0.205);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.315);
+    border: 1px solid rgba(255, 255, 255, 0.5);
     
     padding: 2rem;
     border-radius: 10px;
@@ -67,7 +67,7 @@ body {
 }
 
 .choose-arcana {
-    background: rgba(255, 0, 0, 0.08);
+    background: rgb(255, 0, 0);
 
     margin: .5rem 1rem 1rem;
     padding: .5rem 1rem;
@@ -85,7 +85,7 @@ body {
 }
 
 .choose-arcana:hover {
-    background: rgba(255, 0, 0, 0.25);
+    background: rgb(189, 0, 0);
 }
 
 .arcana-card-container {
